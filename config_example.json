@@ -1,0 +1,30 @@
+{
+    "translator": "deepseek",
+    "deepseek_translator": {
+        "api_key": "your-deepseek-api-key-here",
+        "model": "deepseek-chat",
+        "source_lang": "English",
+        "target_lang": "Chinese",
+        "batch_size": 20,
+        "base_url": "https://api.deepseek.com"
+    },
+    "claude_translator": {
+        "api_key": "",
+        "model": "claude-sonnet-4-6",
+        "source_lang": "English",
+        "target_lang": "Chinese",
+        "batch_size": 20
+    },
+    "google_translator": {
+        "source": "en",
+        "target": "zh-CN",
+        "proxy": "",
+        "delay_between_chunks": 1.5,
+        "max_retries": 3,
+        "timeout": 15
+    },
+    "upload": {
+        "max_file_size_mb": 20,
+        "allowed_extensions": ["pdf", "docx", "md", "txt"]
+    }
+}

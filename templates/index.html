@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文档翻译工具 - English → 中文</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📄 文档翻译工具</h1>
+            <p class="subtitle">将英文文档翻译成中文，保留原始格式</p>
+            <div class="badges">
+                <span class="badge">PDF</span>
+                <span class="badge">DOCX</span>
+                <span class="badge">Markdown</span>
+                <span class="badge">TXT</span>
+            </div>
+        </header>
+
+        <!-- Upload Area -->
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                </div>
+                <p class="upload-text">
+                    <strong>拖拽文件到此处</strong> 或 <span class="browse-link">点击浏览</span>
+                </p>
+                <p class="upload-hint">支持 PDF, DOCX, Markdown, TXT — 最大 20MB</p>
+                <input type="file" id="fileInput" accept=".pdf,.docx,.md,.txt" hidden>
+            </div>
+
+            <!-- Selected file info -->
+            <div class="file-info hidden" id="fileInfo">
+                <div class="file-card">
+                    <span class="file-icon">📎</span>
+                    <span class="file-name" id="fileName"></span>
+                    <span class="file-size" id="fileSize"></span>
+                    <button class="btn-remove" id="btnRemove" title="移除文件">✕</button>
+                </div>
+                <button class="btn btn-primary" id="btnTranslate">
+                    开始翻译
+                </button>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-section hidden" id="progressSection">
+            <div class="progress-header">
+                <h3 id="progressTitle">正在翻译...</h3>
+                <span class="progress-percent" id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p class="progress-status" id="progressStatus">初始化翻译引擎...</p>
+        </div>
+
+        <!-- Result Section -->
+        <div class="result-section hidden" id="resultSection">
+            <div class="result-card success" id="resultSuccess">
+                <div class="result-icon">✅</div>
+                <div class="result-text">
+                    <h3>翻译完成！</h3>
+                    <p id="resultFilename"></p>
+                </div>
+                <a class="btn btn-download" id="btnDownload" href="#">
+                    下载翻译文档
+                </a>
+            </div>
+            <div class="result-card error hidden" id="resultError">
+                <div class="result-icon">❌</div>
+                <div class="result-text">
+                    <h3>翻译失败</h3>
+                    <p id="errorMessage"></p>
+                </div>
+                <button class="btn btn-retry" id="btnRetry">重新尝试</button>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="features">
+            <div class="feature-card">
+                <h4>🎯 格式保留</h4>
+                <p>保留粗体、斜体、表格、标题等原始排版格式</p>
+            </div>
+            <div class="feature-card">
+                <h4>🌐 智能翻译</h4>
+                <p>基于 Google Translate 引擎，支持切换至 Claude API</p>
+            </div>
+            <div class="feature-card">
+                <h4>📂 多格式支持</h4>
+                <p>支持 DOCX / PDF / Markdown / TXT 文件</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
